@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cloudledger
+    runtime: node
+    plan: free
+    rootDir: CloudLedger
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ROLL_NO
+        sync: false
+      - key: DATABASE_URL
+        sync: false
